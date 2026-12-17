@@ -12,7 +12,7 @@ Usage:
 Requirements:
   pip install requests
 
-Set FISH_API_KEY environment variable or edit the script.
+Set the FISH_API_KEY environment variable before running (never commit the key).
 """
 
 import os
@@ -185,6 +185,9 @@ def main():
         list_sounds()
         return
     
+    if not FISH_API_KEY:
+        sys.exit("FISH_API_KEY is not set. Run: export FISH_API_KEY='your_key_here'")
+
     output_dir = Path(args.output)
     
     if args.all:
